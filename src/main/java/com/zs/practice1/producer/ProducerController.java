@@ -19,18 +19,20 @@ public class ProducerController {
 
     }
 
-    @PostMapping("sendMessage1/{message}")
-    public String sendMessage(@PathVariable String message){
-        log.info("/producer/sendMessage1/ endpoint called with message: {}",message);
+    @PostMapping("producer1/{message}")
+    public String producer1(@PathVariable String message){
+        log.info("/producer1/sendMessage/ endpoint called with message: {}",message);
         kafkaTemplate.send("TOPIC-1",message);
-        return "Message sent to Kafka TOPIC-1: ";
+        kafkaTemplate.send("TOPIC-2",message);
+        return "Message sent to Kafka TOPIC-1 and TOPIC-2: ";
     }
 
-    @PostMapping("sendMessage2/{message}")
-    public String sendMessage2(@PathVariable String message){
-        log.info("/producer/sendMessage2/ endpoint called with message: {}",message);
+    @PostMapping("producer2/{message}")
+    public String producer2(@PathVariable String message){
+        log.info("/producer2/sendMessage/ endpoint called with message: {}",message);
         kafkaTemplate.send("TOPIC-2",message);
-        return "Message sent to Kafka TOPIC-2: ";
+        kafkaTemplate.send("TOPIC-3",message);
+        return "Message sent to Kafka TOPIC-2 and TOPIC-3: ";
     }
 
 }
